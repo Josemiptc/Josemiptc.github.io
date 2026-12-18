@@ -10,10 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
    ========================================= */
 function iniciarMaquinaEscribir() {
   const phrases = [
-    "Estudiante de 1º de Desarrollo de Aplicaciones Web (DAW)",
-    "DJ Profesional y Productor Musical",
-    "Desarrollador en Java, Python, HTML5, PHP y SQL",
-    "Apasionado por la tecnología, la música y los videojuegos"
+    "💻 Estudiante de 1º de Desarrollo de Aplicaciones Web (DAW)",
+    "🎧 DJ Profesional y Productor Musical",
+    "⚡ Desarrollador en Java, Python, HTML5, PHP y SQL",
+    "🎮 Apasionado por la tecnología, la música y los videojuegos"
   ];
 
   let phraseIndex = 0;
@@ -69,7 +69,6 @@ async function cargarRepositoriosGitHub() {
 
     const datos = await respuesta.json();
 
-    // Filtramos los repositorios especiales del propio perfil/web para mostrar los de código
     todosLosRepos = datos.filter(
       (repo) => repo.name.toLowerCase() !== "josemiptc" && repo.name.toLowerCase() !== "josemiptc.github.io"
     );
@@ -79,7 +78,7 @@ async function cargarRepositoriosGitHub() {
   } catch (error) {
     contenedor.innerHTML = `
       <div class="card">
-        <p>No se pudieron cargar los proyectos en este momento. Puedes verlos directamente en mi <a href="https://github.com/Josemiptc" target="_blank" class="project-link">perfil de GitHub</a>.</p>
+        <p>⚠️ No se pudieron cargar los proyectos en este momento. Puedes verlos directamente en mi <a href="https://github.com/Josemiptc" target="_blank" class="project-link">perfil de GitHub →</a></p>
       </div>
     `;
   }
@@ -88,20 +87,18 @@ async function cargarRepositoriosGitHub() {
 function generarBotonesFiltro(repos, contenedorFiltros) {
   if (!contenedorFiltros) return;
 
-  // Extraemos lenguajes únicos sin repetir
   const lenguajes = ["Todos", ...new Set(repos.map((r) => r.language).filter(Boolean))];
 
   contenedorFiltros.innerHTML = lenguajes
     .map(
       (lang, index) => `
       <button class="filter-btn ${index === 0 ? "active" : ""}" data-lang="${lang}">
-        ${lang}
+        ${lang === "Todos" ? "✨ Todos" : `🔹 ${lang}`}
       </button>
     `
     )
     .join("");
 
-  // Evento click en cada botón de filtro
   contenedorFiltros.querySelectorAll(".filter-btn").forEach((boton) => {
     boton.addEventListener("click", () => {
       contenedorFiltros.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
@@ -120,7 +117,7 @@ function generarBotonesFiltro(repos, contenedorFiltros) {
 
 function pintarRepositorios(listaRepos, contenedor) {
   if (listaRepos.length === 0) {
-    contenedor.innerHTML = `<div class="card"><p>No hay repositorios públicos en esta categoría todavía.</p></div>`;
+    contenedor.innerHTML = `<div class="card"><p>📂 No hay repositorios públicos en esta categoría todavía.</p></div>`;
     return;
   }
 
@@ -135,13 +132,15 @@ function pintarRepositorios(listaRepos, contenedor) {
 
       return `
         <div class="card project-card fade-in-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-            <span class="tag" style="margin-bottom:0;">${lenguaje}</span>
-            <span style="font-size:0.8rem; color:var(--text-muted);">Actualizado: ${fecha}</span>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem;">
+              <span class="tag">⚡ ${lenguaje}</span>
+              <span style="font-size:0.85rem; color:var(--text-muted);">📅 ${fecha}</span>
+            </div>
+            <h3>📁 ${repo.name}</h3>
+            <p>${descripcion}</p>
           </div>
-          <h3>${repo.name}</h3>
-          <p>${descripcion}</p>
-          <a href="${repo.html_url}" target="_blank" class="project-link">Ver código en GitHub →</a>
+          <a href="${repo.html_url}" target="_blank" class="project-link">🔗 Ver código en GitHub →</a>
         </div>
       `;
     })
@@ -171,7 +170,6 @@ function animarBarrasAlHacerScroll() {
 
   if (!seccionTech || barras.length === 0) return;
 
-  // Pausamos la animación inicial hasta que sea visible
   barras.forEach((b) => (b.style.animationPlayState = "paused"));
 
   const observer = new IntersectionObserver(
