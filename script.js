@@ -148,11 +148,18 @@ function pintarRepositorios(listaRepos, contenedor) {
 }
 
 /* =========================================
-   3. CAMBIADOR TOTAL DE AMBIENTE (HYRULE / CABINA DJ)
+   3. CAMBIADOR TOTAL DE AMBIENTE + AUDIO SOUNDCLOUD
    ========================================= */
 function configurarSelectorTema() {
   const btnTema = document.getElementById("theme-toggle");
   const logoIcon = document.getElementById("logo-icon");
+  const scIframe = document.getElementById("sc-widget");
+  let scWidget = null;
+
+  if (scIframe && typeof SC !== "undefined") {
+    scWidget = SC.Widget(scIframe);
+  }
+
   if (!btnTema) return;
 
   btnTema.addEventListener("click", () => {
@@ -162,6 +169,14 @@ function configurarSelectorTema() {
     btnTema.textContent = esModoDJ ? "▲ Modo Hyrule" : "🎧 Modo Cabina DJ";
     if (logoIcon) {
       logoIcon.textContent = esModoDJ ? "💿" : "▲";
+    }
+
+    if (scWidget) {
+      if (esModoDJ) {
+        scWidget.play();
+      } else {
+        scWidget.pause();
+      }
     }
   });
 }
