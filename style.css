@@ -1,0 +1,549 @@
+:root {
+  --bg-dark: #070b12;
+  --bg-emerald: #0e2019;
+  --gold: #ffd700;
+  --gold-soft: #d4af37;
+  --emerald: #00a86b;
+  --neon-purple: #7928ca;
+  --neon-cyan: #00f7ff;
+  --card-bg: rgba(15, 23, 42, 0.72);
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: radial-gradient(circle at 50% 20%, var(--bg-emerald) 0%, var(--bg-dark) 80%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =========================================
+   1. PARTÍCULAS DORADAS FLOTANTES (FONDO)
+   ========================================= */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--gold), 0 0 24px var(--neon-cyan);
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+.particle:nth-child(1) { left: 10%; animation-duration: 9s; animation-delay: 0s; width: 5px; height: 5px; }
+.particle:nth-child(2) { left: 22%; animation-duration: 12s; animation-delay: 2s; width: 8px; height: 8px; }
+.particle:nth-child(3) { left: 35%; animation-duration: 8s; animation-delay: 4s; }
+.particle:nth-child(4) { left: 48%; animation-duration: 11s; animation-delay: 1s; width: 7px; height: 7px; }
+.particle:nth-child(5) { left: 62%; animation-duration: 10s; animation-delay: 3s; }
+.particle:nth-child(6) { left: 75%; animation-duration: 13s; animation-delay: 0.5s; width: 8px; height: 8px; }
+.particle:nth-child(7) { left: 86%; animation-duration: 9.5s; animation-delay: 2.5s; }
+.particle:nth-child(8) { left: 93%; animation-duration: 11.5s; animation-delay: 4.5s; width: 5px; height: 5px; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.7; }
+  100% { transform: translateY(-105vh) translateX(30px) scale(1.2); opacity: 0; }
+}
+
+/* =========================================
+   2. TRIFUERZA DE FONDO CON FLOTACIÓN 3D
+   ========================================= */
+.triforce-bg {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  width: 500px;
+  height: 430px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  animation: pulseTriforce 6s ease-in-out infinite;
+}
+
+@keyframes pulseTriforce {
+  0%, 100% {
+    opacity: 0.09;
+    transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+    filter: drop-shadow(0 0 20px var(--gold));
+  }
+  50% {
+    opacity: 0.22;
+    transform: translate(-50%, -53%) scale(1.06) rotateY(18deg);
+    filter: drop-shadow(0 0 50px var(--gold));
+  }
+}
+
+/* =========================================
+   3. BARRA DE NAVEGACIÓN
+   ========================================= */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 8%;
+  background: rgba(7, 11, 18, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-triangle {
+  display: inline-block;
+  animation: spinSlow 8s linear infinite;
+}
+
+@keyframes spinSlow {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--neon-cyan));
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   4. BANNER HERO ANIMADO
+   ========================================= */
+header.hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 5.5rem 1.5rem 6.8rem;
+  background: linear-gradient(-45deg, #008f5a, #d4af37, #6a11cb, #00a8cc);
+  background-size: 300% 300%;
+  animation: gradientBanner 8s ease infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes gradientBanner {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  animation: textGlow 3s ease-in-out infinite, slideDown 0.8s ease-out;
+}
+
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 12px rgba(255, 215, 0, 0.4), 0 0 25px rgba(0, 247, 255, 0.3); }
+  50% { text-shadow: 0 0 28px rgba(255, 215, 0, 0.95), 0 0 45px rgba(0, 247, 255, 0.85); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.typing-line {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  color: #ffffff;
+  min-height: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background-color: var(--gold);
+  animation: blink 0.75s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  padding: 0.85rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #090d16;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.45);
+}
+
+.btn-secondary {
+  background: rgba(9, 13, 22, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 28px rgba(255, 215, 0, 0.6);
+}
+
+/* =========================================
+   5. SECCIONES Y TARJETAS CON BRILLO (SHIMMER)
+   ========================================= */
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+section {
+  margin-bottom: 4.5rem;
+  animation: fadeInUp 0.9s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.6), transparent);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 16px;
+  padding: 1.8rem;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Destello diagonal al pasar el ratón */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.12), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+}
+
+.card:hover::before {
+  left: 160%;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 215, 0, 0.18);
+}
+
+.card p {
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+}
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  padding: 0.45rem 0;
+  color: var(--text-main);
+  font-size: 0.98rem;
+  transition: transform 0.2s;
+}
+
+.info-list li:hover {
+  transform: translateX(6px);
+  color: var(--gold);
+}
+
+/* =========================================
+   6. BARRAS DE PROGRESO CON ENERGÍA ANIMADA
+   ========================================= */
+.skill {
+  margin-bottom: 1.15rem;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 11px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 8px;
+  animation: fillBar 1.8s ease-out forwards;
+  overflow: hidden;
+}
+
+.bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: barShine 2.5s infinite linear;
+}
+
+@keyframes fillBar {
+  from { width: 0%; }
+}
+
+@keyframes barShine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.java { width: 90%; background: linear-gradient(90deg, #ed8b00, #ffd166); }
+.python { width: 78%; background: linear-gradient(90deg, #3776ab, #64b5f6); }
+.html { width: 68%; background: linear-gradient(90deg, #e34f26, #ff8c66); }
+.php { width: 58%; background: linear-gradient(90deg, #777bb4, #a9ade8); }
+.sql { width: 48%; background: linear-gradient(90deg, #00a86b, #52e5a5); }
+
+/* =========================================
+   7. PROYECTOS Y ECUALIZADOR DJ
+   ========================================= */
+.project-card h3 {
+  color: var(--neon-cyan);
+  margin-bottom: 0.6rem;
+  font-size: 1.2rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 20px;
+  background: rgba(237, 139, 0, 0.2);
+  color: #ffd166;
+  border: 1px solid rgba(237, 139, 0, 0.4);
+  margin-bottom: 1rem;
+}
+
+.project-link {
+  display: inline-block;
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+
+.project-link:hover {
+  transform: translateX(4px);
+  text-decoration: underline;
+}
+
+/* Ecualizador DJ animado */
+.equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  margin-left: 6px;
+}
+
+.equalizer span {
+  width: 3px;
+  background: var(--neon-cyan);
+  border-radius: 2px;
+  animation: eqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+.equalizer span:nth-child(2) { height: 18px; animation-delay: 0.3s; background: var(--gold); }
+.equalizer span:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+.equalizer span:nth-child(4) { height: 16px; animation-delay: 0.4s; background: var(--emerald); }
+
+@keyframes eqBounce {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+
+/* =========================================
+   8. BOTONES SOCIALES Y OLA INFERIOR
+   ========================================= */
+.social-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.social-btn {
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.social-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.yt { background: #ff0000; }
+.sc { background: #ff5500; }
+.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.gh { background: #24292e; border: 1px solid rgba(255,255,255,0.2); }
+.mail { background: var(--emerald); }
+
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 3.5rem;
+  overflow: hidden;
+}
+
+.footer-text {
+  position: relative;
+  z-index: 3;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.footer-wave {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 165px;
+  z-index: 1;
+  animation: waveSlide 6s ease-in-out infinite alternate;
+}
+
+@keyframes waveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(3%); }
+}
