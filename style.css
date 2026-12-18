@@ -173,7 +173,7 @@ nav {
 }
 
 /* =========================================
-   4. BANNER HERO Y ANIMACIÓN RUPIAS ZELDA
+   4. BANNER HERO
    ========================================= */
 header.hero {
   position: relative;
@@ -215,80 +215,6 @@ header.hero {
   padding: 0.55rem 1.4rem;
   border-radius: 30px;
   border: 1px solid rgba(255, 215, 0, 0.5);
-}
-
-.zelda-char {
-  position: relative;
-  display: inline-block;
-  animation: zeldaCharJump 4.2s ease-in-out infinite;
-}
-
-/* Rupia hexagonal facetada de Zelda */
-.zelda-char::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 12px;
-  height: 18px;
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  background: linear-gradient(135deg, #a7f3d0 0%, #10b981 45%, #047857 100%);
-  filter: drop-shadow(0 0 6px #34d399);
-  opacity: 0;
-  pointer-events: none;
-  animation: rupeePop 4.2s ease-out infinite;
-}
-
-/* Retrasos en cadena letra por letra */
-.d0, .d0::after { animation-delay: 0.00s; }
-.d1, .d1::after { animation-delay: 0.11s; }
-.d2, .d2::after { animation-delay: 0.22s; }
-.d3, .d3::after { animation-delay: 0.33s; }
-.d4, .d4::after { animation-delay: 0.44s; }
-.d5, .d5::after { animation-delay: 0.55s; }
-.d6, .d6::after { animation-delay: 0.66s; }
-.d7, .d7::after { animation-delay: 0.77s; }
-.d8, .d8::after { animation-delay: 0.88s; }
-.d9, .d9::after { animation-delay: 0.99s; }
-.d10, .d10::after { animation-delay: 1.10s; }
-.d11, .d11::after { animation-delay: 1.21s; }
-.d12, .d12::after { animation-delay: 1.32s; }
-.d13, .d13::after { animation-delay: 1.43s; }
-.d14, .d14::after { animation-delay: 1.54s; }
-.d15, .d15::after { animation-delay: 1.65s; }
-.d16, .d16::after { animation-delay: 1.76s; }
-.d17, .d17::after { animation-delay: 1.87s; }
-.d18, .d18::after { animation-delay: 1.98s; }
-.d19, .d19::after { animation-delay: 2.09s; }
-
-/* Variación de colores de rupias: Azul (5), Roja (20) y Dorada (300) */
-.zelda-char:nth-child(3n)::after {
-  background: linear-gradient(135deg, #bae6fd 0%, #0ea5e9 45%, #0369a1 100%);
-  filter: drop-shadow(0 0 6px #38bdf8);
-}
-
-.zelda-char:nth-child(4n)::after {
-  background: linear-gradient(135deg, #fecaca 0%, #ef4444 45%, #b91c1c 100%);
-  filter: drop-shadow(0 0 6px #f87171);
-}
-
-.zelda-char:nth-child(5n)::after {
-  background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
-  filter: drop-shadow(0 0 8px #ffd700);
-}
-
-@keyframes zeldaCharJump {
-  0%, 100% { transform: translateY(0); }
-  10% { transform: translateY(-16px); color: var(--gold); }
-  20% { transform: translateY(0); }
-}
-
-@keyframes rupeePop {
-  0%, 8% { opacity: 0; transform: translate(-50%, 0) scaleX(1); }
-  12% { opacity: 1; transform: translate(-50%, -22px) scaleX(1); }
-  20% { opacity: 1; transform: translate(-50%, -44px) scaleX(0.25); }
-  28% { opacity: 0.95; transform: translate(-50%, -32px) scaleX(1); }
-  36%, 100% { opacity: 0; transform: translate(-50%, -20px) scaleX(1); }
 }
 
 @keyframes textGlow {
