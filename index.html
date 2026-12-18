@@ -7,12 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=3" />
+  <link rel="stylesheet" href="./style.css?v=4" />
   <style>
-    /* ANIMACIÓN EXACTA DE GITHUB CAMBIANDO MONEDAS POR RUPIAS DE ZELDA */
+    /* ANIMACIÓN DE SALTO EN LETRAS + RUPIAS (MODO HYRULE) / NOTAS (MODO DJ) */
     @keyframes marioHit {
       0%, 100% { transform: translateY(0); }
-      10% { transform: translateY(-16px); color: #ffd700; }
+      10% { transform: translateY(-16px); color: var(--gold); }
       20% { transform: translateY(0); }
     }
 
@@ -30,7 +30,7 @@
       animation: marioHit 4s ease-in-out infinite;
     }
 
-    .rupee {
+    .rupee, .dj-note {
       position: absolute;
       top: -12px;
       left: 50%;
@@ -41,31 +41,46 @@
       animation: rupeePop 4s ease-out infinite;
     }
 
-    .d0, .d0 .rupee { animation-delay: 0.00s !important; }
-    .d1, .d1 .rupee { animation-delay: 0.12s !important; }
-    .d2, .d2 .rupee { animation-delay: 0.24s !important; }
-    .d3, .d3 .rupee { animation-delay: 0.36s !important; }
-    .d4, .d4 .rupee { animation-delay: 0.48s !important; }
-    .d5, .d5 .rupee { animation-delay: 0.60s !important; }
-    .d6, .d6 .rupee { animation-delay: 0.72s !important; }
-    .d7, .d7 .rupee { animation-delay: 0.84s !important; }
-    .d8, .d8 .rupee { animation-delay: 0.96s !important; }
-    .d9, .d9 .rupee { animation-delay: 1.08s !important; }
-    .d10, .d10 .rupee { animation-delay: 1.20s !important; }
-    .d11, .d11 .rupee { animation-delay: 1.32s !important; }
-    .d12, .d12 .rupee { animation-delay: 1.44s !important; }
-    .d13, .d13 .rupee { animation-delay: 1.56s !important; }
-    .d14, .d14 .rupee { animation-delay: 1.68s !important; }
-    .d15, .d15 .rupee { animation-delay: 1.80s !important; }
-    .d16, .d16 .rupee { animation-delay: 1.92s !important; }
-    .d17, .d17 .rupee { animation-delay: 2.04s !important; }
-    .d18, .d18 .rupee { animation-delay: 2.16s !important; }
-    .d19, .d19 .rupee { animation-delay: 2.28s !important; }
+    .dj-note {
+      display: none;
+      font-style: normal;
+      font-size: 16px;
+      font-weight: 800;
+      color: #00f7ff;
+      text-shadow: 0 0 8px #ff007f, 0 0 14px #00f7ff;
+      width: auto;
+      height: auto;
+    }
+
+    /* En Modo DJ se ocultan las rupias y salen notas musicales */
+    body.dj-mode .rupee { display: none; }
+    body.dj-mode .dj-note { display: block; }
+
+    .d0, .d0 .rupee, .d0 .dj-note { animation-delay: 0.00s !important; }
+    .d1, .d1 .rupee, .d1 .dj-note { animation-delay: 0.12s !important; }
+    .d2, .d2 .rupee, .d2 .dj-note { animation-delay: 0.24s !important; }
+    .d3, .d3 .rupee, .d3 .dj-note { animation-delay: 0.36s !important; }
+    .d4, .d4 .rupee, .d4 .dj-note { animation-delay: 0.48s !important; }
+    .d5, .d5 .rupee, .d5 .dj-note { animation-delay: 0.60s !important; }
+    .d6, .d6 .rupee, .d6 .dj-note { animation-delay: 0.72s !important; }
+    .d7, .d7 .rupee, .d7 .dj-note { animation-delay: 0.84s !important; }
+    .d8, .d8 .rupee, .d8 .dj-note { animation-delay: 0.96s !important; }
+    .d9, .d9 .rupee, .d9 .dj-note { animation-delay: 1.08s !important; }
+    .d10, .d10 .rupee, .d10 .dj-note { animation-delay: 1.20s !important; }
+    .d11, .d11 .rupee, .d11 .dj-note { animation-delay: 1.32s !important; }
+    .d12, .d12 .rupee, .d12 .dj-note { animation-delay: 1.44s !important; }
+    .d13, .d13 .rupee, .d13 .dj-note { animation-delay: 1.56s !important; }
+    .d14, .d14 .rupee, .d14 .dj-note { animation-delay: 1.68s !important; }
+    .d15, .d15 .rupee, .d15 .dj-note { animation-delay: 1.80s !important; }
+    .d16, .d16 .rupee, .d16 .dj-note { animation-delay: 1.92s !important; }
+    .d17, .d17 .rupee, .d17 .dj-note { animation-delay: 2.04s !important; }
+    .d18, .d18 .rupee, .d18 .dj-note { animation-delay: 2.16s !important; }
+    .d19, .d19 .rupee, .d19 .dj-note { animation-delay: 2.28s !important; }
   </style>
 </head>
 <body>
 
-  <!-- PARTÍCULAS DORADAS FLOTANTES -->
+  <!-- PARTÍCULAS FLOTANTES (HADAS EN HYRULE / LÁSERES EN MODO DJ) -->
   <div class="particles">
     <div class="particle"></div>
     <div class="particle"></div>
@@ -77,16 +92,36 @@
     <div class="particle"></div>
   </div>
 
-  <!-- FONDO TRIFUERZA -->
+  <!-- FONDO 1: TRIFUERZA DE ZELDA (MODO HYRULE) -->
   <svg class="triforce-bg" viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg">
     <polygon points="100,5 52,88 148,88" fill="#FFD700" />
     <polygon points="52,88 4,171 100,171" fill="#FFD700" />
     <polygon points="148,88 100,171 196,171" fill="#FFD700" />
   </svg>
 
+  <!-- FONDO 2: DISCO DE VINILO GIRATORIO (MODO CABINA DJ) -->
+  <div class="vinyl-bg" aria-hidden="true">
+    <div class="vinyl-disc">
+      <div class="vinyl-grooves"></div>
+      <div class="vinyl-label">
+        <span>DjPTC</span>
+        <small>128 BPM</small>
+      </div>
+      <div class="vinyl-hole"></div>
+    </div>
+  </div>
+
+  <!-- ECUALIZADOR GIGANTE INFERIOR (SOLO MODO CABINA DJ) -->
+  <div class="dj-floor-visualizer" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
   <!-- NAVEGACIÓN -->
   <nav>
-    <a href="#" class="logo"><span class="logo-triangle">▲</span> José Miguel</a>
+    <a href="#" class="logo"><span id="logo-icon" class="logo-triangle">▲</span> José Miguel</a>
     <ul class="nav-links">
       <li><a href="#sobre-mi">👨‍💻 Sobre mí</a></li>
       <li><a href="#tecnologias">⚡ Tecnologías</a></li>
@@ -96,16 +131,16 @@
     <button id="theme-toggle" class="theme-btn">🎧 Modo Cabina DJ</button>
   </nav>
 
-  <!-- BANNER PRINCIPAL CON ANIMACIÓN DE RUPIAS -->
+  <!-- BANNER PRINCIPAL CON ANIMACIÓN DE RUPIAS / NOTAS -->
   <header class="hero">
     <h1 class="zelda-title">
-      <span class="mc d0">J<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d1">o<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d2">s<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d3">é<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span>
+      <span class="mc d0">J<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg><i class="dj-note">♪</i></span><span class="mc d1">o<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg><i class="dj-note">♫</i></span><span class="mc d2">s<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg><i class="dj-note">♬</i></span><span class="mc d3">é<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg><i class="dj-note">♪</i></span>
       <span> </span>
-      <span class="mc d4">M<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d5">i<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d6">g<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d7">u<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d8">e<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d9">l<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span>
+      <span class="mc d4">M<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg><i class="dj-note">♫</i></span><span class="mc d5">i<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg><i class="dj-note">♪</i></span><span class="mc d6">g<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg><i class="dj-note">♬</i></span><span class="mc d7">u<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg><i class="dj-note">♫</i></span><span class="mc d8">e<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg><i class="dj-note">♪</i></span><span class="mc d9">l<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg><i class="dj-note">♬</i></span>
     </h1>
     <div class="hero-user-badge">
       <span class="zelda-user">
-        <span class="mc d10">@<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d11">J<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d12">o<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d13">s<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d14">e<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d15">m<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d16">i<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d17">p<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d18">t<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d19">c<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span>
+        <span class="mc d10">@<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg><i class="dj-note">🎧</i></span><span class="mc d11">J<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg><i class="dj-note">♪</i></span><span class="mc d12">o<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg><i class="dj-note">♫</i></span><span class="mc d13">s<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg><i class="dj-note">♬</i></span><span class="mc d14">e<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg><i class="dj-note">♪</i></span><span class="mc d15">m<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg><i class="dj-note">♫</i></span><span class="mc d16">i<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg><i class="dj-note">♬</i></span><span class="mc d17">p<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg><i class="dj-note">♪</i></span><span class="mc d18">t<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg><i class="dj-note">♫</i></span><span class="mc d19">c<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg><i class="dj-note">♬</i></span>
       </span>
     </div>
     <div class="typing-line">
@@ -118,6 +153,19 @@
   </header>
 
   <main>
+    <!-- BANNER EXCLUSIVO DE CABINA EN VIVO (APARECE AL ACTIVAR MODO DJ) -->
+    <section id="dj-deck-banner" class="dj-deck-panel">
+      <div class="dj-deck-info">
+        <span class="live-pill">🔴 ON AIR · CABINA DJ</span>
+        <h3>🎧 DjPTC Discomovil · Sesión Activa</h3>
+        <p>Has activado el modo cabina. Escucha mis mezclas y sesiones directamente en SoundCloud o YouTube mientras exploras mi código.</p>
+      </div>
+      <div class="dj-deck-actions">
+        <a href="https://soundcloud.com/con-dos-huevos-766368094/tracks" target="_blank" class="btn btn-primary">☁️ Abrir SoundCloud</a>
+        <a href="https://www.youtube.com/@DjPTC_Discomovil/videos" target="_blank" class="btn btn-secondary">▶️ Ver Sesiones en YouTube</a>
+      </div>
+    </section>
+
     <!-- SOBRE MÍ Y LENGUAJES -->
     <section id="sobre-mi" class="grid-2">
       <div class="card">
@@ -210,6 +258,6 @@
     </svg>
   </footer>
 
-  <script src="./script.js?v=3"></script>
+  <script src="./script.js?v=4"></script>
 </body>
 </html>
