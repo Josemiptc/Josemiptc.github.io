@@ -155,9 +155,14 @@ function configurarSelectorTema() {
   const logoIcon = document.getElementById("logo-icon");
   const scIframe = document.getElementById("sc-widget");
   let scWidget = null;
+  let widgetListo = false;
 
   if (scIframe && typeof SC !== "undefined") {
     scWidget = SC.Widget(scIframe);
+    scWidget.bind(SC.Widget.Events.READY, () => {
+      widgetListo = true;
+      scWidget.setVolume(80);
+    });
   }
 
   if (!btnTema) return;
@@ -173,7 +178,11 @@ function configurarSelectorTema() {
 
     if (scWidget) {
       if (esModoDJ) {
-        scWidget.play();
+        if (widgetListo) {
+          scWidget.play();
+        } else {
+          setTimeout(() => scWidget.play(), 400);
+        }
       } else {
         scWidget.pause();
       }
