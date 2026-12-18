@@ -26,10 +26,11 @@ body {
   overflow-x: hidden;
   position: relative;
   line-height: 1.6;
+  transition: background 0.6s ease;
 }
 
 /* =========================================
-   1. PARTÍCULAS DORADAS FLOTANTES (FONDO)
+   1. PARTÍCULAS FLOTANTES (HADAS / LÁSERES)
    ========================================= */
 .particles {
   position: fixed;
@@ -68,7 +69,7 @@ body {
 }
 
 /* =========================================
-   2. TRIFUERZA DE FONDO CON FLOTACIÓN 3D
+   2. TRIFUERZA DE FONDO (MODO HYRULE)
    ========================================= */
 .triforce-bg {
   position: fixed;
@@ -80,6 +81,7 @@ body {
   z-index: 0;
   pointer-events: none;
   animation: pulseTriforce 6s ease-in-out infinite;
+  transition: opacity 0.5s ease;
 }
 
 @keyframes pulseTriforce {
@@ -578,7 +580,7 @@ footer {
 }
 
 /* =========================================
-   9. FILTROS DINÁMICOS Y MODO CABINA DJ
+   9. FILTROS Y TRANSFORMACIÓN TOTAL MODO CABINA DJ
    ========================================= */
 .theme-btn {
   background: rgba(255, 215, 0, 0.15);
@@ -630,19 +632,194 @@ footer {
   animation: fadeInUp 0.5s ease-out both;
 }
 
+/* Elementos exclusivos del Modo Cabina DJ (ocultos en Hyrule) */
+.vinyl-bg,
+.dj-floor-visualizer,
+.dj-deck-panel {
+  display: none;
+}
+
+/* ACTIVACIÓN DEL MODO CABINA DJ */
 body.dj-mode {
-  --bg-emerald: #1c0b36;
+  --bg-dark: #060212;
+  --bg-emerald: #240747;
   --gold: #00f7ff;
   --emerald: #ff007f;
+}
+
+/* Oculta Trifuerza y saca el Vinilo Giratorio */
+body.dj-mode .triforce-bg {
+  display: none;
+}
+
+body.dj-mode .vinyl-bg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.24;
+}
+
+.vinyl-disc {
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    #111827 0px,
+    #111827 6px,
+    #1f2937 7px,
+    #090d16 12px
+  );
+  border: 4px solid #00f7ff;
+  box-shadow: 0 0 60px rgba(255, 0, 127, 0.55), 0 0 110px rgba(0, 247, 255, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: spinVinyl 6s linear infinite;
+}
+
+.vinyl-label {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff007f, #7928ca, #00f7ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+}
+
+.vinyl-label small {
+  font-size: 0.78rem;
+  font-family: 'Fira Code', monospace;
+  opacity: 0.9;
+}
+
+.vinyl-hole {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: #060212;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+@keyframes spinVinyl {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Ecualizador gigante en el suelo de la pantalla */
+body.dj-mode .dj-floor-visualizer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 130px;
+  padding: 0 3%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.dj-floor-visualizer span {
+  width: 2.5%;
+  background: linear-gradient(to top, #ff007f, #7928ca, #00f7ff);
+  border-radius: 6px 6px 0 0;
+  animation: floorBeat 0.55s ease-in-out infinite alternate;
+}
+
+.dj-floor-visualizer span:nth-child(odd) { animation-duration: 0.42s; }
+.dj-floor-visualizer span:nth-child(3n) { animation-duration: 0.68s; }
+.dj-floor-visualizer span:nth-child(4n) { animation-duration: 0.36s; }
+
+@keyframes floorBeat {
+  0% { height: 15px; }
+  100% { height: 120px; }
+}
+
+/* Panel ON AIR de Cabina DJ */
+body.dj-mode .dj-deck-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.18), rgba(0, 247, 255, 0.14));
+  border: 1px solid #00f7ff;
+  border-radius: 20px;
+  padding: 2.2rem 2.6rem;
+  margin-bottom: 5rem;
+  box-shadow: 0 0 35px rgba(255, 0, 127, 0.28);
+  animation: beatPulseCard 1.2s ease-in-out infinite alternate;
+}
+
+.live-pill {
+  display: inline-block;
+  background: rgba(255, 0, 85, 0.25);
+  border: 1px solid #ff0055;
+  color: #ff80aa;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 0.8rem;
+}
+
+.dj-deck-info h3 {
+  font-size: 1.5rem;
+  color: #00f7ff;
+  margin-bottom: 0.5rem;
+}
+
+.dj-deck-info p {
+  color: #e2e8f0;
+  max-width: 600px;
+}
+
+.dj-deck-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Pulso de graves en todas las tarjetas y luces láser en partículas */
+body.dj-mode .card {
+  border-color: rgba(0, 247, 255, 0.35);
+  animation: beatPulseCard 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes beatPulseCard {
+  0% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 8px rgba(0, 247, 255, 0.15); }
+  100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 0, 127, 0.35); }
+}
+
+body.dj-mode .particle {
+  background: #ff007f;
+  box-shadow: 0 0 14px #ff007f, 0 0 28px #00f7ff;
+  animation-duration: 5s !important;
 }
 
 body.dj-mode header.hero {
   background: linear-gradient(-45deg, #ff007f, #7928ca, #00d2ff, #11002c);
   background-size: 300% 300%;
-}
-
-body.dj-mode .triforce-bg polygon {
-  fill: #00f7ff;
+  animation-duration: 4s;
 }
 
 /* ADAPTACIÓN MÓVIL */
@@ -655,5 +832,9 @@ body.dj-mode .triforce-bg polygon {
   }
   .card {
     padding: 1.8rem;
+  }
+  .vinyl-disc {
+    width: 300px;
+    height: 300px;
   }
 }
