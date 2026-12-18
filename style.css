@@ -632,11 +632,44 @@ footer {
   animation: fadeInUp 0.5s ease-out both;
 }
 
-/* Elementos exclusivos del Modo Cabina DJ (ocultos en Hyrule) */
+/* Elementos exclusivos del Modo Cabina DJ */
 .vinyl-bg,
-.dj-floor-visualizer,
+.dj-floor-visualizer {
+  display: none;
+}
+
+/* El panel del reproductor usa visibility/height para mantener cargado el iframe de SoundCloud */
 .dj-deck-panel {
   display: none;
+  flex-direction: column;
+  gap: 1.6rem;
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.18), rgba(0, 247, 255, 0.14));
+  border: 1px solid #00f7ff;
+  border-radius: 20px;
+  padding: 2.2rem 2.6rem;
+  margin-bottom: 5rem;
+  box-shadow: 0 0 35px rgba(255, 0, 127, 0.28);
+}
+
+body.dj-mode .dj-deck-panel {
+  display: flex;
+  animation: beatPulseCard 1.2s ease-in-out infinite alternate;
+}
+
+.dj-deck-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.soundcloud-player-wrap {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 247, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 /* ACTIVACIÓN DEL MODO CABINA DJ */
@@ -647,7 +680,6 @@ body.dj-mode {
   --emerald: #ff007f;
 }
 
-/* Oculta Trifuerza y saca el Vinilo Giratorio */
 body.dj-mode .triforce-bg {
   display: none;
 }
@@ -721,7 +753,6 @@ body.dj-mode .vinyl-bg {
   100% { transform: rotate(360deg); }
 }
 
-/* Ecualizador gigante en el suelo de la pantalla */
 body.dj-mode .dj-floor-visualizer {
   display: flex;
   align-items: flex-end;
@@ -753,22 +784,6 @@ body.dj-mode .dj-floor-visualizer {
   100% { height: 120px; }
 }
 
-/* Panel ON AIR de Cabina DJ */
-body.dj-mode .dj-deck-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2rem;
-  background: linear-gradient(135deg, rgba(255, 0, 127, 0.18), rgba(0, 247, 255, 0.14));
-  border: 1px solid #00f7ff;
-  border-radius: 20px;
-  padding: 2.2rem 2.6rem;
-  margin-bottom: 5rem;
-  box-shadow: 0 0 35px rgba(255, 0, 127, 0.28);
-  animation: beatPulseCard 1.2s ease-in-out infinite alternate;
-}
-
 .live-pill {
   display: inline-block;
   background: rgba(255, 0, 85, 0.25);
@@ -790,7 +805,7 @@ body.dj-mode .dj-deck-panel {
 
 .dj-deck-info p {
   color: #e2e8f0;
-  max-width: 600px;
+  max-width: 650px;
 }
 
 .dj-deck-actions {
@@ -799,7 +814,6 @@ body.dj-mode .dj-deck-panel {
   flex-wrap: wrap;
 }
 
-/* Pulso de graves en todas las tarjetas y luces láser en partículas */
 body.dj-mode .card {
   border-color: rgba(0, 247, 255, 0.35);
   animation: beatPulseCard 1.4s ease-in-out infinite alternate;
