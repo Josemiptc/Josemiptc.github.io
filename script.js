@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  iniciarEfectoZelda();
   iniciarMaquinaEscribir();
   cargarRepositoriosGitHub();
   configurarSelectorTema();
@@ -7,38 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================
-   1. ANIMACIÓN RUPIAS DE ZELDA (LETRAS + RUPIAS)
-   ========================================= */
-function iniciarEfectoZelda() {
-  const nombreEl = document.getElementById("zelda-name");
-  const userEl = document.getElementById("zelda-user");
-  let indiceGlobal = 0;
-
-  function dividirEnLetras(elemento) {
-    if (!elemento) return;
-    const texto = elemento.textContent;
-    elemento.innerHTML = "";
-
-    for (const letra of texto) {
-      if (letra === " ") {
-        elemento.appendChild(document.createTextNode(" "));
-      } else {
-        const span = document.createElement("span");
-        span.className = "zelda-char";
-        span.style.setProperty("--i", indiceGlobal);
-        span.textContent = letra;
-        elemento.appendChild(span);
-        indiceGlobal++;
-      }
-    }
-  }
-
-  dividirEnLetras(nombreEl);
-  dividirEnLetras(userEl);
-}
-
-/* =========================================
-   2. EFECTO MÁQUINA DE ESCRIBIR
+   1. EFECTO MÁQUINA DE ESCRIBIR
    ========================================= */
 function iniciarMaquinaEscribir() {
   const phrases = [
@@ -84,7 +52,7 @@ function iniciarMaquinaEscribir() {
 }
 
 /* =========================================
-   3. CARGA AUTOMÁTICA DE REPOSITORIOS (API GITHUB)
+   2. CARGA AUTOMÁTICA DE REPOSITORIOS (API GITHUB)
    ========================================= */
 let todosLosRepos = [];
 
@@ -180,7 +148,7 @@ function pintarRepositorios(listaRepos, contenedor) {
 }
 
 /* =========================================
-   4. CAMBIADOR DE AMBIENTE (ZELDA / MODO DJ)
+   3. CAMBIADOR DE AMBIENTE (ZELDA / MODO DJ)
    ========================================= */
 function configurarSelectorTema() {
   const btnTema = document.getElementById("theme-toggle");
@@ -194,7 +162,7 @@ function configurarSelectorTema() {
 }
 
 /* =========================================
-   5. ANIMAR BARRAS AL HACER SCROLL
+   4. ANIMAR BARRAS AL HACER SCROLL
    ========================================= */
 function animarBarrasAlHacerScroll() {
   const seccionTech = document.getElementById("tecnologias");
