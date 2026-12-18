@@ -7,384 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #070b12;
-      --bg-emerald: #0e2019;
-      --gold: #ffd700;
-      --gold-soft: #d4af37;
-      --emerald: #00a86b;
-      --neon-purple: #7928ca;
-      --neon-cyan: #00f7ff;
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Outfit', sans-serif;
-      background: radial-gradient(circle at 50% 20%, var(--bg-emerald) 0%, var(--bg-dark) 80%);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* FONDO ANIMADO DE LA TRIFUERZA */
-    .triforce-bg {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 520px;
-      height: 450px;
-      transform: translate(-50%, -50%);
-      z-index: 0;
-      pointer-events: none;
-      animation: pulseTriforce 5s ease-in-out infinite;
-    }
-
-    @keyframes pulseTriforce {
-      0%, 100% {
-        opacity: 0.08;
-        transform: translate(-50%, -50%) scale(1);
-        filter: drop-shadow(0 0 20px var(--gold));
-      }
-      50% {
-        opacity: 0.18;
-        transform: translate(-50%, -50%) scale(1.05);
-        filter: drop-shadow(0 0 45px var(--gold));
-      }
-    }
-
-    /* NAVEGACIÓN */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 8%;
-      background: rgba(7, 11, 18, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.35rem;
-      color: var(--gold);
-      text-decoration: none;
-      letter-spacing: 0.5px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: color 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    /* BANNER HERO ANIMADO */
-    header.hero {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 5.5rem 1.5rem 6.5rem;
-      background: linear-gradient(-45deg, #008f5a, #d4af37, #6a11cb, #00a8cc);
-      background-size: 300% 300%;
-      animation: gradientBanner 8s ease infinite;
-      clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    @keyframes gradientBanner {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .hero h1 {
-      font-size: clamp(2.3rem, 5vw, 3.8rem);
-      font-weight: 800;
-      margin-bottom: 0.8rem;
-      animation: textGlow 3s ease-in-out infinite;
-    }
-
-    @keyframes textGlow {
-      0%, 100% { text-shadow: 0 0 12px rgba(255, 215, 0, 0.4), 0 0 25px rgba(0, 247, 255, 0.3); }
-      50% { text-shadow: 0 0 25px rgba(255, 215, 0, 0.95), 0 0 40px rgba(0, 247, 255, 0.8); }
-    }
-
-    .typing-line {
-      font-family: 'Fira Code', monospace;
-      font-size: clamp(0.95rem, 2vw, 1.2rem);
-      color: #ffffff;
-      min-height: 1.8rem;
-      margin-bottom: 2rem;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      background-color: var(--gold);
-      animation: blink 0.75s infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.8rem 1.7rem;
-      border-radius: 50px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: #090d16;
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
-    }
-
-    .btn-secondary {
-      background: rgba(9, 13, 22, 0.75);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
-    }
-
-    /* CONTENEDOR PRINCIPAL */
-    main {
-      position: relative;
-      z-index: 2;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 6rem;
-    }
-
-    section {
-      margin-bottom: 4.5rem;
-    }
-
-    .section-title {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(255, 215, 0, 0.5), transparent);
-    }
-
-    /* TARJETAS */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 2rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      border-radius: 16px;
-      padding: 1.8rem;
-      transition: transform 0.3s, border-color 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-
-    .card p {
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 1.1rem;
-    }
-
-    .info-list {
-      list-style: none;
-    }
-
-    .info-list li {
-      padding: 0.45rem 0;
-      color: var(--text-main);
-      font-size: 0.98rem;
-    }
-
-    /* ESCALERA DE LENGUAJES */
-    .skill {
-      margin-bottom: 1.15rem;
-    }
-
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .bar-bg {
-      width: 100%;
-      height: 11px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 8px;
-      animation: fillBar 1.8s ease-out forwards;
-    }
-
-    @keyframes fillBar {
-      from { width: 0%; }
-    }
-
-    .java { width: 90%; background: linear-gradient(90deg, #ed8b00, #ffd166); }
-    .python { width: 78%; background: linear-gradient(90deg, #3776ab, #64b5f6); }
-    .html { width: 68%; background: linear-gradient(90deg, #e34f26, #ff8c66); }
-    .php { width: 58%; background: linear-gradient(90deg, #777bb4, #a9ade8); }
-    .sql { width: 48%; background: linear-gradient(90deg, #00a86b, #52e5a5); }
-
-    /* PROYECTOS GITHUB */
-    .project-card h3 {
-      color: var(--neon-cyan);
-      margin-bottom: 0.6rem;
-      font-size: 1.2rem;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 0.25rem 0.7rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: 20px;
-      background: rgba(237, 139, 0, 0.2);
-      color: #ffd166;
-      border: 1px solid rgba(237, 139, 0, 0.4);
-      margin-bottom: 1rem;
-    }
-
-    .project-link {
-      display: inline-block;
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* REDES Y CONTACTO */
-    .social-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .social-btn {
-      padding: 0.85rem 1.5rem;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: transform 0.25s, opacity 0.25s;
-    }
-
-    .social-btn:hover {
-      transform: translateY(-3px);
-      opacity: 0.92;
-    }
-
-    .yt { background: #ff0000; }
-    .sc { background: #ff5500; }
-    .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-    .gh { background: #24292e; border: 1px solid rgba(255,255,255,0.2); }
-    .mail { background: var(--emerald); }
-
-    /* OLA FINAL ANIMADA */
-    footer {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding-top: 3rem;
-    }
-
-    .footer-text {
-      position: relative;
-      z-index: 3;
-      padding: 1.5rem;
-      font-size: 0.9rem;
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .footer-wave {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 150px;
-      z-index: 1;
-    }
-  </style>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+
+  <!-- PARTÍCULAS DORADAS FLOTANTES -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
 
   <!-- FONDO TRIFUERZA -->
   <svg class="triforce-bg" viewBox="0 0 200 175" xmlns="http://www.w3.org/2000/svg">
@@ -395,13 +32,14 @@
 
   <!-- NAVEGACIÓN -->
   <nav>
-    <a href="#" class="logo">▲ José Miguel</a>
+    <a href="#" class="logo"><span class="logo-triangle">▲</span> José Miguel</a>
     <ul class="nav-links">
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#tecnologias">Tecnologías</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
+    <button id="theme-toggle" class="theme-btn">🎧 Modo Cabina DJ</button>
   </nav>
 
   <!-- BANNER PRINCIPAL -->
@@ -462,36 +100,23 @@
       </div>
     </section>
 
-    <!-- PROYECTOS DESTACADOS -->
+    <!-- PROYECTOS DINÁMICOS DESDE LA API DE GITHUB -->
     <section id="proyectos">
       <h2 class="section-title">Proyectos en GitHub</h2>
-      <div class="grid-3">
-        <div class="card project-card">
-          <span class="tag">Java</span>
-          <h3>Colecciones</h3>
-          <p>Implementación práctica y manejo de estructuras dinámicas de datos, listas, conjuntos y mapas en Java.</p>
-          <a href="https://github.com/Josemiptc/Colecciones" target="_blank" class="project-link">Ver repositorio →</a>
-        </div>
-
-        <div class="card project-card">
-          <span class="tag">Java</span>
-          <h3>Arrays y Matrices</h3>
-          <p>Algoritmos de ordenación, búsqueda y manipulación de estructuras unidimensionales y bidimensionales.</p>
-          <a href="https://github.com/Josemiptc/Arrays" target="_blank" class="project-link">Ver repositorio →</a>
-        </div>
-
-        <div class="card project-card">
-          <span class="tag">Java</span>
-          <h3>Cadenas (Strings)</h3>
-          <p>Procesamiento de texto, validación de formatos y ejercicios de lógica aplicados al manejo de cadenas.</p>
-          <a href="https://github.com/Josemiptc/Cadenas" target="_blank" class="project-link">Ver repositorio →</a>
-        </div>
+      <div id="filtros-container" class="filters"></div>
+      <div id="repos-container" class="grid-3">
+        <div class="card"><p>Cargando proyectos desde GitHub...</p></div>
       </div>
     </section>
 
     <!-- REDES Y CONTACTO -->
     <section id="contacto">
-      <h2 class="section-title">Redes y Música</h2>
+      <h2 class="section-title">
+        Redes y Música
+        <span class="equalizer" title="DJ Set Activo">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </h2>
       <div class="card">
         <p>Puedes seguir mis proyectos de código, sesiones musicales o contactar directamente conmigo a través de estas plataformas:</p>
         <div class="social-grid">
@@ -522,46 +147,6 @@
     </svg>
   </footer>
 
-  <!-- ANIMACIÓN DE TEXTO MÁQUINA DE ESCRIBIR -->
-  <script>
-    const phrases = [
-      "Estudiante de 1º de Desarrollo de Aplicaciones Web (DAW)",
-      "DJ Profesional y Productor Musical",
-      "Desarrollador en Java, Python, HTML5, PHP y SQL",
-      "Apasionado por la tecnología, la música y los videojuegos"
-    ];
-
-    let phraseIndex = 0;
-    let letterIndex = 0;
-    let isDeleting = false;
-    const typedElement = document.getElementById("typed-text");
-
-    function typeEffect() {
-      const currentPhrase = phrases[phraseIndex];
-
-      if (isDeleting) {
-        typedElement.textContent = currentPhrase.substring(0, letterIndex - 1);
-        letterIndex--;
-      } else {
-        typedElement.textContent = currentPhrase.substring(0, letterIndex + 1);
-        letterIndex++;
-      }
-
-      let speed = isDeleting ? 40 : 75;
-
-      if (!isDeleting && letterIndex === currentPhrase.length) {
-        speed = 1800;
-        isDeleting = true;
-      } else if (isDeleting && letterIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        speed = 400;
-      }
-
-      setTimeout(typeEffect, speed);
-    }
-
-    typeEffect();
-  </script>
+  <script src="./script.js"></script>
 </body>
 </html>
