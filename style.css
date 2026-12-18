@@ -632,27 +632,36 @@ footer {
   animation: fadeInUp 0.5s ease-out both;
 }
 
-/* Elementos exclusivos del Modo Cabina DJ */
 .vinyl-bg,
 .dj-floor-visualizer {
   display: none;
 }
 
-/* El panel del reproductor usa visibility/height para mantener cargado el iframe de SoundCloud */
+/* Precarga silenciosa del iframe de SoundCloud (no usamos display:none para que el navegador no lo congele) */
 .dj-deck-panel {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 1.6rem;
   background: linear-gradient(135deg, rgba(255, 0, 127, 0.18), rgba(0, 247, 255, 0.14));
-  border: 1px solid #00f7ff;
+  border: 1px solid transparent;
   border-radius: 20px;
-  padding: 2.2rem 2.6rem;
-  margin-bottom: 5rem;
-  box-shadow: 0 0 35px rgba(255, 0, 127, 0.28);
+  max-height: 0;
+  padding: 0 2.6rem;
+  margin-bottom: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: all 0.5s ease;
 }
 
 body.dj-mode .dj-deck-panel {
-  display: flex;
+  max-height: 600px;
+  padding: 2.2rem 2.6rem;
+  margin-bottom: 5rem;
+  opacity: 1;
+  pointer-events: auto;
+  border-color: #00f7ff;
+  box-shadow: 0 0 35px rgba(255, 0, 127, 0.28);
   animation: beatPulseCard 1.2s ease-in-out infinite alternate;
 }
 
