@@ -148,16 +148,21 @@ function pintarRepositorios(listaRepos, contenedor) {
 }
 
 /* =========================================
-   3. CAMBIADOR DE AMBIENTE (ZELDA / MODO DJ)
+   3. CAMBIADOR TOTAL DE AMBIENTE (HYRULE / CABINA DJ)
    ========================================= */
 function configurarSelectorTema() {
   const btnTema = document.getElementById("theme-toggle");
+  const logoIcon = document.getElementById("logo-icon");
   if (!btnTema) return;
 
   btnTema.addEventListener("click", () => {
     document.body.classList.toggle("dj-mode");
     const esModoDJ = document.body.classList.contains("dj-mode");
+
     btnTema.textContent = esModoDJ ? "▲ Modo Hyrule" : "🎧 Modo Cabina DJ";
+    if (logoIcon) {
+      logoIcon.textContent = esModoDJ ? "💿" : "▲";
+    }
   });
 }
 
