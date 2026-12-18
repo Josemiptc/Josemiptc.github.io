@@ -7,7 +7,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2" />
+  <link rel="stylesheet" href="./style.css?v=3" />
+  <style>
+    /* ANIMACIÓN EXACTA DE GITHUB CAMBIANDO MONEDAS POR RUPIAS DE ZELDA */
+    @keyframes marioHit {
+      0%, 100% { transform: translateY(0); }
+      10% { transform: translateY(-16px); color: #ffd700; }
+      20% { transform: translateY(0); }
+    }
+
+    @keyframes rupeePop {
+      0%, 8% { opacity: 0; transform: translate(-50%, 0) scaleX(1); }
+      12% { opacity: 1; transform: translate(-50%, -22px) scaleX(1); }
+      20% { opacity: 1; transform: translate(-50%, -44px) scaleX(0.2); }
+      28% { opacity: 0.95; transform: translate(-50%, -32px) scaleX(1); }
+      36%, 100% { opacity: 0; transform: translate(-50%, -20px) scaleX(1); }
+    }
+
+    .mc {
+      position: relative;
+      display: inline-block;
+      animation: marioHit 4s ease-in-out infinite;
+    }
+
+    .rupee {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 14px;
+      height: 20px;
+      opacity: 0;
+      pointer-events: none;
+      animation: rupeePop 4s ease-out infinite;
+    }
+
+    .d0, .d0 .rupee { animation-delay: 0.00s !important; }
+    .d1, .d1 .rupee { animation-delay: 0.12s !important; }
+    .d2, .d2 .rupee { animation-delay: 0.24s !important; }
+    .d3, .d3 .rupee { animation-delay: 0.36s !important; }
+    .d4, .d4 .rupee { animation-delay: 0.48s !important; }
+    .d5, .d5 .rupee { animation-delay: 0.60s !important; }
+    .d6, .d6 .rupee { animation-delay: 0.72s !important; }
+    .d7, .d7 .rupee { animation-delay: 0.84s !important; }
+    .d8, .d8 .rupee { animation-delay: 0.96s !important; }
+    .d9, .d9 .rupee { animation-delay: 1.08s !important; }
+    .d10, .d10 .rupee { animation-delay: 1.20s !important; }
+    .d11, .d11 .rupee { animation-delay: 1.32s !important; }
+    .d12, .d12 .rupee { animation-delay: 1.44s !important; }
+    .d13, .d13 .rupee { animation-delay: 1.56s !important; }
+    .d14, .d14 .rupee { animation-delay: 1.68s !important; }
+    .d15, .d15 .rupee { animation-delay: 1.80s !important; }
+    .d16, .d16 .rupee { animation-delay: 1.92s !important; }
+    .d17, .d17 .rupee { animation-delay: 2.04s !important; }
+    .d18, .d18 .rupee { animation-delay: 2.16s !important; }
+    .d19, .d19 .rupee { animation-delay: 2.28s !important; }
+  </style>
 </head>
 <body>
 
@@ -42,16 +96,16 @@
     <button id="theme-toggle" class="theme-btn">🎧 Modo Cabina DJ</button>
   </nav>
 
-  <!-- BANNER PRINCIPAL CON EFECTO RUPIAS DE ZELDA -->
+  <!-- BANNER PRINCIPAL CON ANIMACIÓN DE RUPIAS -->
   <header class="hero">
     <h1 class="zelda-title">
-      <span class="zelda-char d0">J</span><span class="zelda-char d1">o</span><span class="zelda-char d2">s</span><span class="zelda-char d3">é</span>
+      <span class="mc d0">J<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d1">o<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d2">s<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d3">é<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span>
       <span> </span>
-      <span class="zelda-char d4">M</span><span class="zelda-char d5">i</span><span class="zelda-char d6">g</span><span class="zelda-char d7">u</span><span class="zelda-char d8">e</span><span class="zelda-char d9">l</span>
+      <span class="mc d4">M<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d5">i<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d6">g<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d7">u<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d8">e<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d9">l<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span>
     </h1>
     <div class="hero-user-badge">
       <span class="zelda-user">
-        <span class="zelda-char d10">@</span><span class="zelda-char d11">J</span><span class="zelda-char d12">o</span><span class="zelda-char d13">s</span><span class="zelda-char d14">e</span><span class="zelda-char d15">m</span><span class="zelda-char d16">i</span><span class="zelda-char d17">p</span><span class="zelda-char d18">t</span><span class="zelda-char d19">c</span>
+        <span class="mc d10">@<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d11">J<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d12">o<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d13">s<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d14">e<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d15">m<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span><span class="mc d16">i<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2"/></svg></span><span class="mc d17">p<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#ef4444" stroke="#fecaca" stroke-width="2"/></svg></span><span class="mc d18">t<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#eab308" stroke="#fef08a" stroke-width="2"/></svg></span><span class="mc d19">c<svg class="rupee" viewBox="0 0 24 36"><polygon points="12,1 23,9 23,27 12,35 1,27 1,9" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/></svg></span>
       </span>
     </div>
     <div class="typing-line">
@@ -156,6 +210,6 @@
     </svg>
   </footer>
 
-  <script src="./script.js?v=2"></script>
+  <script src="./script.js?v=3"></script>
 </body>
 </html>
