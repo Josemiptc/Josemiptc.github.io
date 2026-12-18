@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=4" />
+  <link rel="stylesheet" href="./style.css?v=5" />
   <style>
     /* ANIMACIÓN DE SALTO EN LETRAS + RUPIAS (MODO HYRULE) / NOTAS (MODO DJ) */
     @keyframes marioHit {
@@ -52,7 +52,6 @@
       height: auto;
     }
 
-    /* En Modo DJ se ocultan las rupias y salen notas musicales */
     body.dj-mode .rupee { display: none; }
     body.dj-mode .dj-note { display: block; }
 
@@ -153,16 +152,30 @@
   </header>
 
   <main>
-    <!-- BANNER EXCLUSIVO DE CABINA EN VIVO (APARECE AL ACTIVAR MODO DJ) -->
+    <!-- BANNER EXCLUSIVO DE CABINA EN VIVO CON REPRODUCTOR DE SOUNDCLOUD -->
     <section id="dj-deck-banner" class="dj-deck-panel">
-      <div class="dj-deck-info">
-        <span class="live-pill">🔴 ON AIR · CABINA DJ</span>
-        <h3>🎧 DjPTC Discomovil · Sesión Activa</h3>
-        <p>Has activado el modo cabina. Escucha mis mezclas y sesiones directamente en SoundCloud o YouTube mientras exploras mi código.</p>
+      <div class="dj-deck-top">
+        <div class="dj-deck-info">
+          <span class="live-pill">🔴 ON AIR · SESIÓN SONANDO EN CABINA</span>
+          <h3>🎧 DjPTC Discomovil · Reproductor Oficial</h3>
+          <p>Disfruta de mis sesiones en SoundCloud de fondo mientras navegas por el portfolio. Puedes cambiar de pista o controlar el volumen directamente aquí:</p>
+        </div>
+        <div class="dj-deck-actions">
+          <a href="https://soundcloud.com/con-dos-huevos-766368094/tracks" target="_blank" class="btn btn-secondary">☁️ Abrir en SoundCloud</a>
+        </div>
       </div>
-      <div class="dj-deck-actions">
-        <a href="https://soundcloud.com/con-dos-huevos-766368094/tracks" target="_blank" class="btn btn-primary">☁️ Abrir SoundCloud</a>
-        <a href="https://www.youtube.com/@DjPTC_Discomovil/videos" target="_blank" class="btn btn-secondary">▶️ Ver Sesiones en YouTube</a>
+
+      <!-- REPRODUCTOR EMBEBIDO OFICIAL DE SOUNDCLOUD -->
+      <div class="soundcloud-player-wrap">
+        <iframe
+          id="sc-widget"
+          width="100%"
+          height="166"
+          scrolling="no"
+          frameborder="no"
+          allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/con-dos-huevos-766368094&color=%23ff007f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false">
+        </iframe>
       </div>
     </section>
 
@@ -258,6 +271,8 @@
     </svg>
   </footer>
 
-  <script src="./script.js?v=4"></script>
+  <!-- API OFICIAL DE SOUNDCLOUD WIDGET PARA PLAY/PAUSE AUTOMÁTICO -->
+  <script src="https://w.soundcloud.com/player/api.js"></script>
+  <script src="./script.js?v=5"></script>
 </body>
 </html>
