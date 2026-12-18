@@ -96,7 +96,7 @@ body {
 }
 
 /* =========================================
-   3. BARRA DE NAVEGACIÓN (MÁS AMPLIA)
+   3. BARRA DE NAVEGACIÓN
    ========================================= */
 nav {
   position: sticky;
@@ -173,13 +173,13 @@ nav {
 }
 
 /* =========================================
-   4. BANNER HERO ANIMADO (MÁS AIRE)
+   4. BANNER HERO Y ANIMACIÓN RUPIAS ZELDA
    ========================================= */
 header.hero {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 7rem 2rem 8.5rem;
+  padding: 6.5rem 2rem 8.5rem;
   background: linear-gradient(-45deg, #008f5a, #d4af37, #6a11cb, #00a8cc);
   background-size: 300% 300%;
   animation: gradientBanner 8s ease infinite;
@@ -193,21 +193,87 @@ header.hero {
   100% { background-position: 0% 50%; }
 }
 
-.hero h1 {
+.hero h1.zelda-title {
+  display: inline-block;
   font-size: clamp(2.5rem, 5vw, 4.2rem);
   font-weight: 800;
-  margin-bottom: 1.2rem;
-  animation: textGlow 3s ease-in-out infinite, slideDown 0.8s ease-out;
+  margin-bottom: 1rem;
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+.hero-user-badge {
+  margin-bottom: 1.8rem;
+}
+
+.zelda-user {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(7, 11, 18, 0.72);
+  padding: 0.55rem 1.4rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 215, 0, 0.5);
+}
+
+.zelda-char {
+  position: relative;
+  display: inline-block;
+  animation: zeldaCharJump 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.11s);
+}
+
+/* Rupia hexagonal facetada de Zelda */
+.zelda-char::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 12px;
+  height: 18px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: linear-gradient(135deg, #a7f3d0 0%, #10b981 45%, #047857 100%);
+  filter: drop-shadow(0 0 6px #34d399);
+  opacity: 0;
+  pointer-events: none;
+  animation: rupeePop 4.2s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.11s);
+}
+
+/* Variación de colores de rupias: Azul (5), Roja (20) y Dorada (300) */
+.zelda-char:nth-child(3n)::after {
+  background: linear-gradient(135deg, #bae6fd 0%, #0ea5e9 45%, #0369a1 100%);
+  filter: drop-shadow(0 0 6px #38bdf8);
+}
+
+.zelda-char:nth-child(4n)::after {
+  background: linear-gradient(135deg, #fecaca 0%, #ef4444 45%, #b91c1c 100%);
+  filter: drop-shadow(0 0 6px #f87171);
+}
+
+.zelda-char:nth-child(5n)::after {
+  background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 100%);
+  filter: drop-shadow(0 0 8px #ffd700);
+}
+
+@keyframes zeldaCharJump {
+  0%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-16px); color: var(--gold); }
+  20% { transform: translateY(0); }
+}
+
+@keyframes rupeePop {
+  0%, 8% { opacity: 0; transform: translate(-50%, 0) scaleX(1); }
+  12% { opacity: 1; transform: translate(-50%, -22px) scaleX(1); }
+  20% { opacity: 1; transform: translate(-50%, -44px) scaleX(0.25); }
+  28% { opacity: 0.95; transform: translate(-50%, -32px) scaleX(1); }
+  36%, 100% { opacity: 0; transform: translate(-50%, -20px) scaleX(1); }
 }
 
 @keyframes textGlow {
   0%, 100% { text-shadow: 0 0 12px rgba(255, 215, 0, 0.4), 0 0 25px rgba(0, 247, 255, 0.3); }
   50% { text-shadow: 0 0 28px rgba(255, 215, 0, 0.95), 0 0 45px rgba(0, 247, 255, 0.85); }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-25px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .typing-line {
@@ -519,4 +585,129 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  transition: transform 0.25s, box-shadow 0
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.social-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.yt { background: #ff0000; }
+.sc { background: #ff5500; }
+.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.gh { background: #24292e; border: 1px solid rgba(255,255,255,0.2); }
+.mail { background: var(--emerald); }
+
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-top: 4.5rem;
+  overflow: hidden;
+}
+
+.footer-text {
+  position: relative;
+  z-index: 3;
+  padding: 2rem;
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.footer-wave {
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 175px;
+  z-index: 1;
+  animation: waveSlide 6s ease-in-out infinite alternate;
+}
+
+@keyframes waveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(3%); }
+}
+
+/* =========================================
+   9. FILTROS DINÁMICOS Y MODO CABINA DJ
+   ========================================= */
+.theme-btn {
+  background: rgba(255, 215, 0, 0.15);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.55rem 1.2rem;
+  border-radius: 25px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  background: var(--gold);
+  color: #090d16;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+
+.filter-btn {
+  background: rgba(15, 23, 42, 0.75);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  padding: 0.6rem 1.4rem;
+  border-radius: 25px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--gold);
+  color: #090d16;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.fade-in-card {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+body.dj-mode {
+  --bg-emerald: #1c0b36;
+  --gold: #00f7ff;
+  --emerald: #ff007f;
+}
+
+body.dj-mode header.hero {
+  background: linear-gradient(-45deg, #ff007f, #7928ca, #00d2ff, #11002c);
+  background-size: 300% 300%;
+}
+
+body.dj-mode .triforce-bg polygon {
+  fill: #00f7ff;
+}
+
+/* ADAPTACIÓN MÓVIL */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 1.8rem;
+  }
+}
