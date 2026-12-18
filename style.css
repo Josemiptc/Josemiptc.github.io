@@ -221,7 +221,6 @@ header.hero {
   position: relative;
   display: inline-block;
   animation: zeldaCharJump 4.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.11s);
 }
 
 /* Rupia hexagonal facetada de Zelda */
@@ -238,8 +237,29 @@ header.hero {
   opacity: 0;
   pointer-events: none;
   animation: rupeePop 4.2s ease-out infinite;
-  animation-delay: calc(var(--i) * 0.11s);
 }
+
+/* Retrasos en cadena letra por letra */
+.d0, .d0::after { animation-delay: 0.00s; }
+.d1, .d1::after { animation-delay: 0.11s; }
+.d2, .d2::after { animation-delay: 0.22s; }
+.d3, .d3::after { animation-delay: 0.33s; }
+.d4, .d4::after { animation-delay: 0.44s; }
+.d5, .d5::after { animation-delay: 0.55s; }
+.d6, .d6::after { animation-delay: 0.66s; }
+.d7, .d7::after { animation-delay: 0.77s; }
+.d8, .d8::after { animation-delay: 0.88s; }
+.d9, .d9::after { animation-delay: 0.99s; }
+.d10, .d10::after { animation-delay: 1.10s; }
+.d11, .d11::after { animation-delay: 1.21s; }
+.d12, .d12::after { animation-delay: 1.32s; }
+.d13, .d13::after { animation-delay: 1.43s; }
+.d14, .d14::after { animation-delay: 1.54s; }
+.d15, .d15::after { animation-delay: 1.65s; }
+.d16, .d16::after { animation-delay: 1.76s; }
+.d17, .d17::after { animation-delay: 1.87s; }
+.d18, .d18::after { animation-delay: 1.98s; }
+.d19, .d19::after { animation-delay: 2.09s; }
 
 /* Variación de colores de rupias: Azul (5), Roja (20) y Dorada (300) */
 .zelda-char:nth-child(3n)::after {
