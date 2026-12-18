@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./style.css?v=7" />
   <style>
-    /* ANIMACIÓN DE SALTO EN LETRAS + RUPIAS (MODO HYRULE) / NOTAS (MODO DJ) */
+    /* ANIMACIÓN 100% SINCRONIZADA: LETRA + RUPIA / NOTA MUSICAL */
     @keyframes marioHit {
       0%, 100% { transform: translateY(0); }
       10% { transform: translateY(-16px); color: var(--gold); }
@@ -17,11 +17,26 @@
     }
 
     @keyframes rupeePop {
-      0%, 8% { opacity: 0; transform: translate(-50%, 0) scaleX(1); }
-      12% { opacity: 1; transform: translate(-50%, -22px) scaleX(1); }
-      20% { opacity: 1; transform: translate(-50%, -44px) scaleX(0.2); }
-      28% { opacity: 0.95; transform: translate(-50%, -32px) scaleX(1); }
-      36%, 100% { opacity: 0; transform: translate(-50%, -20px) scaleX(1); }
+      0%, 9% {
+        opacity: 0;
+        transform: translate(-50%, 6px) scaleX(1);
+      }
+      10% {
+        opacity: 1;
+        transform: translate(-50%, -18px) scaleX(1);
+      }
+      20% {
+        opacity: 1;
+        transform: translate(-50%, -44px) scaleX(0.2);
+      }
+      29% {
+        opacity: 0.95;
+        transform: translate(-50%, -30px) scaleX(1);
+      }
+      38%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -18px) scaleX(1);
+      }
     }
 
     .mc {
@@ -30,6 +45,7 @@
       animation: marioHit 4s ease-in-out infinite;
     }
 
+    /* Ambas heredan el mismo delay y corren en paralelo sin reiniciarse al cambiar de modo */
     .rupee, .dj-note {
       position: absolute;
       top: -12px;
@@ -39,10 +55,11 @@
       opacity: 0;
       pointer-events: none;
       animation: rupeePop 4s ease-out infinite;
+      animation-delay: inherit !important;
     }
 
     .dj-note {
-      display: none;
+      visibility: hidden;
       font-style: normal;
       font-size: 16px;
       font-weight: 800;
@@ -52,29 +69,29 @@
       height: auto;
     }
 
-    body.dj-mode .rupee { display: none; }
-    body.dj-mode .dj-note { display: block; }
+    body.dj-mode .rupee { visibility: hidden; }
+    body.dj-mode .dj-note { visibility: visible; }
 
-    .d0, .d0 .rupee, .d0 .dj-note { animation-delay: 0.00s !important; }
-    .d1, .d1 .rupee, .d1 .dj-note { animation-delay: 0.12s !important; }
-    .d2, .d2 .rupee, .d2 .dj-note { animation-delay: 0.24s !important; }
-    .d3, .d3 .rupee, .d3 .dj-note { animation-delay: 0.36s !important; }
-    .d4, .d4 .rupee, .d4 .dj-note { animation-delay: 0.48s !important; }
-    .d5, .d5 .rupee, .d5 .dj-note { animation-delay: 0.60s !important; }
-    .d6, .d6 .rupee, .d6 .dj-note { animation-delay: 0.72s !important; }
-    .d7, .d7 .rupee, .d7 .dj-note { animation-delay: 0.84s !important; }
-    .d8, .d8 .rupee, .d8 .dj-note { animation-delay: 0.96s !important; }
-    .d9, .d9 .rupee, .d9 .dj-note { animation-delay: 1.08s !important; }
-    .d10, .d10 .rupee, .d10 .dj-note { animation-delay: 1.20s !important; }
-    .d11, .d11 .rupee, .d11 .dj-note { animation-delay: 1.32s !important; }
-    .d12, .d12 .rupee, .d12 .dj-note { animation-delay: 1.44s !important; }
-    .d13, .d13 .rupee, .d13 .dj-note { animation-delay: 1.56s !important; }
-    .d14, .d14 .rupee, .d14 .dj-note { animation-delay: 1.68s !important; }
-    .d15, .d15 .rupee, .d15 .dj-note { animation-delay: 1.80s !important; }
-    .d16, .d16 .rupee, .d16 .dj-note { animation-delay: 1.92s !important; }
-    .d17, .d17 .rupee, .d17 .dj-note { animation-delay: 2.04s !important; }
-    .d18, .d18 .rupee, .d18 .dj-note { animation-delay: 2.16s !important; }
-    .d19, .d19 .rupee, .d19 .dj-note { animation-delay: 2.28s !important; }
+    .d0  { animation-delay: 0.00s !important; }
+    .d1  { animation-delay: 0.12s !important; }
+    .d2  { animation-delay: 0.24s !important; }
+    .d3  { animation-delay: 0.36s !important; }
+    .d4  { animation-delay: 0.48s !important; }
+    .d5  { animation-delay: 0.60s !important; }
+    .d6  { animation-delay: 0.72s !important; }
+    .d7  { animation-delay: 0.84s !important; }
+    .d8  { animation-delay: 0.96s !important; }
+    .d9  { animation-delay: 1.08s !important; }
+    .d10 { animation-delay: 1.20s !important; }
+    .d11 { animation-delay: 1.32s !important; }
+    .d12 { animation-delay: 1.44s !important; }
+    .d13 { animation-delay: 1.56s !important; }
+    .d14 { animation-delay: 1.68s !important; }
+    .d15 { animation-delay: 1.80s !important; }
+    .d16 { animation-delay: 1.92s !important; }
+    .d17 { animation-delay: 2.04s !important; }
+    .d18 { animation-delay: 2.16s !important; }
+    .d19 { animation-delay: 2.28s !important; }
   </style>
 </head>
 <body>
@@ -273,6 +290,6 @@
 
   <!-- API OFICIAL DE SOUNDCLOUD WIDGET PARA PLAY/PAUSE AUTOMÁTICO -->
   <script src="https://w.soundcloud.com/player/api.js"></script>
-  <script src="./script.js?v=6"></script>
+  <script src="./script.js?v=7"></script>
 </body>
 </html>
